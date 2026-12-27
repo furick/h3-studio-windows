@@ -1,0 +1,556 @@
+{
+  "id": "0985bcae-efa7-4b49-965a-5bf75392ba2b",
+  "revision": 0,
+  "last_node_id": 10,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        420,
+        400
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "TELA · 参考图 + 可选首尾帧生视频 (Ref2V)",
+      "properties": {},
+      "widgets_values": [
+        "### MiniMax-H3 TELA 多参考图生视频 (Ref2VA)\n\n- **对齐模式**：WanGP 参考图生成视频（支持同时搭配首帧 / 尾帧 + 独立参考音频）\n- **默认精度**：INT8 ConvRot (与 WanGP 零拷贝硬链接共享 + :fold 零开销 LoRA + INT4 文本编码器)，4 步 Ref2V Turbo (`res_multistep`)\n- **提示词写法**：用 `<Picture 1>`、`<Picture 2>`、`<Picture 3>` 指代接入 `TelaRefs` 的参考图；接了参考音频时用 `<Audio 1>`。\n- **组合首尾帧**：如需锁定开头画面，把下方「可选首帧」连到 `TelaVideoRender.first_frame`（TELA v0.5.19 原生支持 `--first-frame`/`--last-frame` 与 `--ref` 组合）。\n- **扩展更多参考**：可串联多个 `TelaRefs` 节点（`refs` -> `prev_refs`）。"
+      ],
+      "widgets_values_named": {
+        "text": "### MiniMax-H3 TELA 多参考图生视频 (Ref2VA)\n\n- **对齐模式**：WanGP 参考图生成视频（支持同时搭配首帧 / 尾帧 + 独立参考音频）\n- **默认精度**：INT8 ConvRot (与 WanGP 零拷贝硬链接共享 + :fold 零开销 LoRA + INT4 文本编码器)，4 步 Ref2V Turbo (`res_multistep`)\n- **提示词写法**：用 `<Picture 1>`、`<Picture 2>`、`<Picture 3>` 指代接入 `TelaRefs` 的参考图；接了参考音频时用 `<Audio 1>`。\n- **组合首尾帧**：如需锁定开头画面，把下方「可选首帧」连到 `TelaVideoRender.first_frame`（TELA v0.5.19 原生支持 `--first-frame`/`--last-frame` 与 `--ref` 组合）。\n- **扩展更多参考**：可串联多个 `TelaRefs` 节点（`refs` -> `prev_refs`）。"
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 2,
+      "type": "TelaServerConfig",
+      "pos": [
+        40,
+        480
+      ],
+      "size": [
+        440,
+        390
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "config",
+          "type": "TELA_CONFIG",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "TELA 服务与模型配置",
+      "properties": {
+        "Node name for S&R": "TelaServerConfig"
+      },
+      "widgets_values": [
+        "http://127.0.0.1:8765",
+        "MiniMax-H3-Ref2VA-pruned_rank8_int8_convrot.safetensors",
+        "int8",
+        "w4a8",
+        "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+        1.0,
+        "fold",
+        "res_multistep",
+        4,
+        1.0,
+        "12/3",
+        "",
+        "on"
+      ],
+      "widgets_values_named": {
+        "server_url": "http://127.0.0.1:8765",
+        "model": "MiniMax-H3-Ref2VA-pruned_rank8_int8_convrot.safetensors",
+        "dit_quant": "int8",
+        "text_quant": "w4a8",
+        "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+        "lora_strength": 1.0,
+        "lora_mode": "fold",
+        "sampler": "res_multistep",
+        "steps": 4,
+        "cfg": 1.0,
+        "shift": "12/3",
+        "knots": "",
+        "spark": "on"
+      },
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [
+        510,
+        40
+      ],
+      "size": [
+        340,
+        340
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "参考图 1 (<Picture 1>)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "h3-example-tabby-first.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "h3-example-tabby-first.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [
+        510,
+        420
+      ],
+      "size": [
+        340,
+        340
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "可选参考图 2 (<Picture 2>，按需连到 ref_image_2)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "h3-example-tabby-last.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "h3-example-tabby-last.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 5,
+      "type": "LoadAudio",
+      "pos": [
+        510,
+        800
+      ],
+      "size": [
+        340,
+        150
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "title": "可选参考音频 (<Audio 1>，按需连到 ref_audio)",
+      "properties": {
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "h3-example-tabby-reference-audio.wav",
+        "audio"
+      ],
+      "widgets_values_named": {
+        "audio": "h3-example-tabby-reference-audio.wav",
+        "upload": "audio"
+      }
+    },
+    {
+      "id": 6,
+      "type": "TelaRefs",
+      "pos": [
+        900,
+        120
+      ],
+      "size": [
+        300,
+        190
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prev_refs",
+          "shape": 7,
+          "type": "TELA_REFS",
+          "link": null
+        },
+        {
+          "name": "ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "name": "ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "ref_image_3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "ref_video",
+          "shape": 7,
+          "type": "VIDEO",
+          "link": null
+        },
+        {
+          "name": "ref_audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "refs",
+          "type": "TELA_REFS",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "TELA 参考素材 (图/视频/音频)",
+      "properties": {
+        "Node name for S&R": "TelaRefs"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 7,
+      "type": "LoadImage",
+      "pos": [
+        900,
+        380
+      ],
+      "size": [
+        340,
+        340
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "可选首帧 (按需连到 first_frame)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "h3-example-tabby-first.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "h3-example-tabby-first.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 8,
+      "type": "TelaVideoRender",
+      "pos": [
+        1260,
+        40
+      ],
+      "size": [
+        480,
+        440
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "config",
+          "type": "TELA_CONFIG",
+          "link": 2
+        },
+        {
+          "name": "first_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "last_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "refs",
+          "shape": 7,
+          "type": "TELA_REFS",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "video_path",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "TELA 视频生成 (H3)",
+      "properties": {
+        "Node name for S&R": "TelaVideoRender"
+      },
+      "widgets_values": [
+        "Keep the orange tabby cat from <Picture 1> consistent in coat markings and face. The cat walks curiously along a sunlit wooden balcony railing, pausing to sniff a potted fern. Steady medium tracking shot in warm natural daylight. Gentle breeze and soft pawsteps, no music.",
+        832,
+        480,
+        124,
+        42,
+        "fixed",
+        "generate",
+        "",
+        16,
+        false
+      ],
+      "widgets_values_named": {
+        "prompt": "Keep the orange tabby cat from <Picture 1> consistent in coat markings and face. The cat walks curiously along a sunlit wooden balcony railing, pausing to sniff a potted fern. Steady medium tracking shot in warm natural daylight. Gentle breeze and soft pawsteps, no music.",
+        "width": 832,
+        "height": 480,
+        "frames": 124,
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "audio": "generate",
+        "prompt_neg": "",
+        "crf": 16,
+        "free_vram_after": false
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 9,
+      "type": "SaveVideo",
+      "pos": [
+        1800,
+        40
+      ],
+      "size": [
+        520,
+        440
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "保存与预览视频",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "video/tela-h3-ref2v-image",
+        "mp4",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/tela-h3-ref2v-image",
+        "format": "mp4",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 10,
+      "type": "TelaFreeVRAM",
+      "pos": [
+        1800,
+        520
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "trigger",
+          "shape": 7,
+          "type": "*",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "TELA 释放显存 (默认旁路，按需启用)",
+      "properties": {
+        "Node name for S&R": "TelaFreeVRAM"
+      },
+      "widgets_values": [
+        "http://127.0.0.1:8765",
+        false
+      ],
+      "widgets_values_named": {
+        "server_url": "http://127.0.0.1:8765",
+        "release_ram": false
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      3,
+      0,
+      6,
+      1,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      8,
+      0,
+      "TELA_CONFIG"
+    ],
+    [
+      3,
+      6,
+      0,
+      8,
+      3,
+      "TELA_REFS"
+    ],
+    [
+      4,
+      8,
+      0,
+      9,
+      0,
+      "VIDEO"
+    ],
+    [
+      5,
+      9,
+      0,
+      10,
+      0,
+      "*"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.72,
+      "offset": [
+        60,
+        40
+      ]
+    },
+    "frontendVersion": "1.49.6"
+  },
+  "version": 0.4
+}

@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+venv/
+.venv/
+
+# Local runtime data, databases, temp files & logs
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.log
+*.zip
+*.7z
+tmp*/
+temp/
+temp_jobs/
+cache/
+hf-cache/
+uv-cache/
+torch-cache/
+download-parts/
+validation-runtime/outputs/
+validation-runtime/temp/
+services/logs/
+services/temp/
+_migration_backup/
+
+# Private media, user projects & samples
+wangp/frame-workflow/projects/
+sample/
+
+# Large model weights & third-party binaries
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.exe
+*.dll
+wangp/app/
+wangp/python/
+wangp/tools/
+wangp/frame-workflow/llama/
+wangp/frame-workflow/planner-model/
+tela/bin/
+tela/lib/
+tela/include/
+tela/models/
+tela/assets/
+comfyui/ComfyUI_windows_portable/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

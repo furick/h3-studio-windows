@@ -1,0 +1,404 @@
+{
+  "id": "5303cb29-d43d-4297-ba28-847b6e1f77c6",
+  "revision": 0,
+  "last_node_id": 7,
+  "last_link_id": 4,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        420,
+        360
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "TELA · 首帧 / 首尾帧图生视频 (FL2V)",
+      "properties": {},
+      "widgets_values": [
+        "### MiniMax-H3 TELA 首帧 / 首尾帧图生视频\n\n- **对齐模式**：WanGP 图生视频 (首帧 I2V / 首尾帧 FL2V)\n- **默认精度**：INT8 ConvRot (与 WanGP 零拷贝硬链接共享 + :fold 零开销 LoRA + INT4 文本编码器)\n- **单首帧模式（默认）**：直接替换「首帧」图片并修改提示词即可运行。\n- **首尾帧模式**：将下方「可选尾帧」节点的 `IMAGE` 输出连到 `TelaVideoRender.last_frame`。\n- **无缝循环技巧**：把同一张图同时连到 `first_frame` 和 `last_frame`。\n- **画幅提示**：TELA 会按设定分辨率中心裁切首尾帧，请尽量匹配原图横竖比例（如横图 `832×480`，竖图 `704×1280`）。"
+      ],
+      "widgets_values_named": {
+        "text": "### MiniMax-H3 TELA 首帧 / 首尾帧图生视频\n\n- **对齐模式**：WanGP 图生视频 (首帧 I2V / 首尾帧 FL2V)\n- **默认精度**：INT8 ConvRot (与 WanGP 零拷贝硬链接共享 + :fold 零开销 LoRA + INT4 文本编码器)\n- **单首帧模式（默认）**：直接替换「首帧」图片并修改提示词即可运行。\n- **首尾帧模式**：将下方「可选尾帧」节点的 `IMAGE` 输出连到 `TelaVideoRender.last_frame`。\n- **无缝循环技巧**：把同一张图同时连到 `first_frame` 和 `last_frame`。\n- **画幅提示**：TELA 会按设定分辨率中心裁切首尾帧，请尽量匹配原图横竖比例（如横图 `832×480`，竖图 `704×1280`）。"
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 2,
+      "type": "TelaServerConfig",
+      "pos": [
+        40,
+        440
+      ],
+      "size": [
+        440,
+        390
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "config",
+          "type": "TELA_CONFIG",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "TELA 服务与模型配置",
+      "properties": {
+        "Node name for S&R": "TelaServerConfig"
+      },
+      "widgets_values": [
+        "http://127.0.0.1:8765",
+        "MiniMax-H3-FL2VA-pruned_rank8_int8_convrot.safetensors",
+        "int8",
+        "w4a8",
+        "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+        1.0,
+        "fold",
+        "euler",
+        8,
+        1.0,
+        "6/3",
+        "1.0,0.976744,0.947368,0.909091,0.857143,0.782609,0.666667,0.461538,0.0",
+        "on"
+      ],
+      "widgets_values_named": {
+        "server_url": "http://127.0.0.1:8765",
+        "model": "MiniMax-H3-FL2VA-pruned_rank8_int8_convrot.safetensors",
+        "dit_quant": "int8",
+        "text_quant": "w4a8",
+        "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+        "lora_strength": 1.0,
+        "lora_mode": "fold",
+        "sampler": "euler",
+        "steps": 8,
+        "cfg": 1.0,
+        "shift": "6/3",
+        "knots": "1.0,0.976744,0.947368,0.909091,0.857143,0.782609,0.666667,0.461538,0.0",
+        "spark": "on"
+      },
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [
+        520,
+        40
+      ],
+      "size": [
+        340,
+        340
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "首帧 (first_frame)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "h3-example-tabby-first.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "h3-example-tabby-first.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [
+        520,
+        430
+      ],
+      "size": [
+        340,
+        340
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "可选尾帧 (需要首尾帧时连到 last_frame)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "h3-example-tabby-last.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "h3-example-tabby-last.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 5,
+      "type": "TelaVideoRender",
+      "pos": [
+        920,
+        40
+      ],
+      "size": [
+        480,
+        440
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "config",
+          "type": "TELA_CONFIG",
+          "link": 1
+        },
+        {
+          "name": "first_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "last_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "refs",
+          "shape": 7,
+          "type": "TELA_REFS",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "video_path",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "TELA 视频生成 (H3)",
+      "properties": {
+        "Node name for S&R": "TelaVideoRender"
+      },
+      "widgets_values": [
+        "The orange tabby in the first frame slowly steps along the rain-speckled windowsill and watches a droplet on the glass. One continuous side view in soft daylight. Gentle rain and tiny pawsteps, no music.",
+        832,
+        480,
+        124,
+        42,
+        "fixed",
+        "generate",
+        "",
+        16,
+        false
+      ],
+      "widgets_values_named": {
+        "prompt": "The orange tabby in the first frame slowly steps along the rain-speckled windowsill and watches a droplet on the glass. One continuous side view in soft daylight. Gentle rain and tiny pawsteps, no music.",
+        "width": 832,
+        "height": 480,
+        "frames": 124,
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "audio": "generate",
+        "prompt_neg": "",
+        "crf": 16,
+        "free_vram_after": false
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 6,
+      "type": "SaveVideo",
+      "pos": [
+        1460,
+        40
+      ],
+      "size": [
+        520,
+        440
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "保存与预览视频",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "video/tela-h3-fl2v",
+        "mp4",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/tela-h3-fl2v",
+        "format": "mp4",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 7,
+      "type": "TelaFreeVRAM",
+      "pos": [
+        1460,
+        520
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "trigger",
+          "shape": 7,
+          "type": "*",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "TELA 释放显存 (默认旁路，按需启用)",
+      "properties": {
+        "Node name for S&R": "TelaFreeVRAM"
+      },
+      "widgets_values": [
+        "http://127.0.0.1:8765",
+        false
+      ],
+      "widgets_values_named": {
+        "server_url": "http://127.0.0.1:8765",
+        "release_ram": false
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      5,
+      0,
+      "TELA_CONFIG"
+    ],
+    [
+      2,
+      3,
+      0,
+      5,
+      1,
+      "IMAGE"
+    ],
+    [
+      3,
+      5,
+      0,
+      6,
+      0,
+      "VIDEO"
+    ],
+    [
+      4,
+      6,
+      0,
+      7,
+      0,
+      "*"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.72,
+      "offset": [
+        60,
+        40
+      ]
+    },
+    "frontendVersion": "1.49.6"
+  },
+  "version": 0.4
+}
